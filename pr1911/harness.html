@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh" data-lang="zh"><head><meta charset="utf-8"><title>native validation</title>
+<link rel="stylesheet" href="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/lf/web/platform.css">
+<link rel="stylesheet" ></head>
+<body>
+<button id="langzh">中文</button><button id="langen">English</button>
+<div id="validationNotice" class="validation-notice" role="alert" hidden></div>
+<form id="f1"><label>密钥名称<input class="input" name="name" id="f1name" required maxlength="128"></label>
+<button type="submit" class="button primary">保存</button></form>
+<script src="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/stub.js"></script>
+<script src="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/hv_head.js"></script>
+<script>
+localizeNativeValidation();
+document.getElementById('langzh').onclick=()=>{document.documentElement.dataset.lang='zh';};
+document.getElementById('langen').onclick=()=>{document.documentElement.dataset.lang='en';};
+window.__submitted=[];
+document.getElementById('f1').addEventListener('submit', e=>{e.preventDefault(); window.__submitted.push('f1');});
+</script></body></html>
