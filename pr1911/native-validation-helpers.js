@@ -28,9 +28,9 @@ function showValidationNotice(el, message = el?.validationMessage){
   const host = document.getElementById('validationNotice');
   if (!host) return;
   host.textContent = message;
-  host.hidden = false; if (window.__trace !== undefined) window.__trace += 'SHOW@'+Math.round(performance.now())+';'+new Error().stack.split('\n').slice(2,4).join(' ')+';';
+  host.hidden = false;
   clearTimeout(validationNoticeTimer);
-  validationNoticeTimer = setTimeout(() => { host.hidden = true; if (window.__trace !== undefined) window.__trace += 'HIDE@'+Math.round(performance.now())+';' }, 3000);
+  validationNoticeTimer = setTimeout(() => { host.hidden = true; }, 3000);
 }
 function localizeNativeValidation(){
   if (typeof HTMLElement === 'undefined') return;
@@ -85,4 +85,3 @@ function localizeNativeValidation(){
   // 气泡出现后会随第一次输入消失；有提示时也在输入后收起自己。
   document.addEventListener('input', () => { const host = document.getElementById('validationNotice'); if (host) host.hidden = true; }, true);
 }
-

@@ -1,17 +1,17 @@
 <!doctype html><html lang="zh" data-lang="zh"><head><meta charset="utf-8"><title>native validation</title>
-<link rel="stylesheet" href="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/lf/web/platform.css">
-<link rel="stylesheet" ></head>
+<link rel="stylesheet" href="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/lf/web/platform.css"></head>
 <body>
-<button id="langzh">中文</button><button id="langen">English</button>
 <div id="validationNotice" class="validation-notice" role="alert" hidden></div>
-<form id="f1"><label>密钥名称<input class="input" name="name" id="f1name" required maxlength="128"></label>
-<button type="submit" class="button primary">保存</button></form>
+<form id="f1">
+ <label>任务名称<input class="input" name="jname" id="jname" required maxlength="80"></label>
+ <label>执行超时（分钟）<input class="input" name="timeout" id="timeout" type="number" min="1" max="240" step="1"></label>
+ <button type="submit" class="button primary">保存</button></form>
 <script src="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/stub.js"></script>
-<script src="file:///var/lib/open-projects-node/workspaces/thr_752b434c4f51/hv_head.js"></script>
 <script>
-localizeNativeValidation();
-document.getElementById('langzh').onclick=()=>{document.documentElement.dataset.lang='zh';};
-document.getElementById('langen').onclick=()=>{document.documentElement.dataset.lang='en';};
 window.__submitted=[];
-document.getElementById('f1').addEventListener('submit', e=>{e.preventDefault(); window.__submitted.push('f1');});
-</script></body></html>
+const f=document.getElementById('f1');
+f.addEventListener('submit',e=>{e.preventDefault();window.__submitted.push(f.elements.jname.value+'|'+f.elements.timeout.value);});
+function save(){ const t=f.elements.timeout; if(t.value!=='' && (Number(t.value)<1 || Number(t.value)>240)){ t.focus(); showValidationNotice(t); return; } }
+f.querySelector('[type=submit]').addEventListener('click', () => { if (window.__handler) window.__handler(); });
+</script>
+</body></html>
