@@ -1,0 +1,22 @@
+== go run -race output (old recorder vs new mutexed recorder), 144 race reports ==
+
+== summary lines ==
+ResponseRecorder.Body.String (old): 93332 concurrent reads, 87133 hits
+mutexed Stream (new): 73027 concurrent reads, 72743 hits
+
+== distinct race report shapes (first frames differing) ==
+     87 Read at 0x00c0000acb70 by main goroutine: |   bytes.(*Buffer).String()
+     32 Write at 0x00c0000acb70 by goroutine 9: |   bytes.(*Buffer).tryGrowByReslice()
+     10 Write at 0x00c0000acb70 by goroutine 9: |   bytes.(*Buffer).grow()
+      4 Write at 0x00c0000acb88 by goroutine 9: |   bytes.(*Buffer).grow()
+      1 Read at 0x00c00039c000 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c00037f000 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c0002fa000 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c00018a200 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c000186080 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c000144000 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c000122000 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c0000d1000 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c0000aa800 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c00002a280 by main goroutine: |   runtime.slicebytetostring()
+      1 Read at 0x00c000012700 by main goroutine: |   runtime.slicebytetostring()
